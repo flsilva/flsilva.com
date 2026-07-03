@@ -1,11 +1,9 @@
-import { remarkCodeHike, recmaCodeHike } from "codehike/mdx";
+import type { NextConfig } from "next";
+import type { CodeHikeConfig } from "codehike/mdx";
 import createMDX from "@next/mdx";
-import rehypeSlug from "rehype-slug";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  // Configure `pageExtensions`` to include MDX files
+const nextConfig: NextConfig = {
+  // Configure `pageExtensions` to include MDX files
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   async redirects() {
     return [
@@ -25,8 +23,7 @@ const nextConfig = {
   },
 };
 
-/** @type {import('codehike/mdx').CodeHikeConfig} */
-const chConfig = {
+const chConfig: CodeHikeConfig = {
   components: { code: "Code", inlineCode: "InlineCode" },
 };
 
@@ -62,12 +59,14 @@ const linkIconHast /*: Element */ = {
 const withMDX = createMDX({
   extension: /\.mdx?$/,
   options: {
-    remarkPlugins: [[remarkCodeHike, chConfig]],
-    recmaPlugins: [[recmaCodeHike, chConfig]],
+    // Plugins are referenced by package name (string) with serializable
+    // options so the MDX pipeline works with both Turbopack and webpack.
+    remarkPlugins: [["remark-codehike", chConfig]],
+    recmaPlugins: [["recma-codehike", chConfig]],
     rehypePlugins: [
-      rehypeSlug,
+      ["rehype-slug"],
       [
-        rehypeAutolinkHeadings,
+        "rehype-autolink-headings",
         {
           behavior: "wrap",
           properties: {
