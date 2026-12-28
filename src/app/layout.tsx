@@ -26,6 +26,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://www.flsilva.com"
   ),
+  openGraph: {
+    type: "website",
+    siteName: "flsilva.com",
+    images: [
+      { url: "/logo-share.png", width: 1200, height: 630, alt: "flsilva.com" },
+    ],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
