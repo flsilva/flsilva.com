@@ -27,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
     },
     {
-      url: "https://www.flsilva.com/resume",
+      url: "https://www.flsilva.com/resume/Flavio-Silva-Resume-2024-12-10.pdf",
       lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.5,
